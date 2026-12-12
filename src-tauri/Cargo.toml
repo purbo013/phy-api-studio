@@ -1,0 +1,41 @@
+[package]
+name = "phy-api-studio"
+version = "1.0.0"
+description = "API Studio — Complete API Development & Testing Platform"
+authors = ["API Studio"]
+edition = "2021"
+
+[lib]
+name = "phy_api_studio_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart", "gzip", "brotli", "deflate", "cookies", "http2", "stream", "socks"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+aes-gcm = "0.10"
+sha2 = "0.10"
+rand = "0.8"
+keyring = "3"
+thiserror = "2"
+url = "2"
+cookie = "0.18"
+futures-util = "0.3"
+dirs = "5"
+axum = "0.7"
+
+[dev-dependencies]
+tempfile = "3"
